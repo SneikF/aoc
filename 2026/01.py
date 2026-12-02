@@ -1,9 +1,18 @@
+from collections import defaultdict
 from math import prod
+from typing import Iterable
 
-def keys(numbers: list[int]) -> int:
-    sortedByFrequency = sorted(set(numbers), key=lambda num: numbers.count(num), reverse=True)
-    first_key = prod(sortedByFrequency[:3])
-    second_key = prod(sortedByFrequency[-3:])
+def histogram(numbers: Iterable[int]) -> dict[int, int]:
+    counts = defaultdict(int)
+    for number in numbers:
+        counts[number] += 1
+    return counts
+
+def keys(numbers: Iterable[int]) -> int:
+    counts = histogram(numbers)
+    sortedByFrequency = sorted(counts, key=lambda num: counts[num])
+    first_key = prod(sortedByFrequency[-3:])
+    second_key = prod(sortedByFrequency[:3])
     return first_key, second_key
 
 if __name__ == '__main__':
