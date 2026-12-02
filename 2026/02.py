@@ -1,3 +1,12 @@
+from collections import defaultdict
+from typing import Iterable
+
+def histogram(numbers: Iterable[int]) -> dict[int, int]:
+    counts = defaultdict(int)
+    for number in numbers:
+        counts[number] += 1
+    return counts
+
 order = {
     'r': 0,
     'o': 1,
@@ -31,7 +40,7 @@ def pathLength(program: str) -> int:
     return length
 
 def longestPath(program: str) -> str:
-    availableSteps = {step: program.count(step) for step in set(program)}
+    availableSteps = histogram(program)
     res = []
     currentPosition = 'r'
     for _ in range(len(program)):
