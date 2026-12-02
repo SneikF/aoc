@@ -17,6 +17,6 @@ def keys(numbers: Iterable[int]) -> int:
 
 if __name__ == '__main__':
     with open('01.in', 'r') as f:
-        numbers = list(map(int, f.read().splitlines()))
+        numbers = map(int, f.read().splitlines())
 
     print(*keys(numbers))
