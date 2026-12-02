@@ -44,8 +44,9 @@ def longestPath(program: str) -> str:
     res = []
     currentPosition = 'r'
     for _ in range(len(program)):
-        res.append(longestNextStep(currentPosition, availableSteps))
-        availableSteps[res[-1]] -= 1
+        step = longestNextStep(currentPosition, availableSteps)
+        res.append(step)
+        availableSteps[step] -= 1
     return ''.join(res)
 
 if __name__ == '__main__':
