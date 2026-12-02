@@ -9,5 +9,5 @@ def keys(numbers: list[int]) -> int:
 if __name__ == '__main__':
     with open('01.in', 'r') as f:
         numbers = list(map(int, f.read().splitlines()))
-    
+
     print(*keys(numbers))
