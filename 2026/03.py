@@ -49,5 +49,4 @@ if __name__ == '__main__':
             f.read().splitlines(),
         ))
     squares = allSquares(grid)
-    print(squares)
     print(len(squares))
