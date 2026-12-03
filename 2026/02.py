@@ -1,7 +1,9 @@
 from collections import defaultdict
-from typing import Iterable
+from typing import Iterable, TypeVar
 
-def histogram(numbers: Iterable[int]) -> dict[int, int]:
+T = TypeVar('T')
+
+def histogram(numbers: Iterable[T]) -> dict[T, int]:
     counts = defaultdict(int)
     for number in numbers:
         counts[number] += 1
@@ -46,6 +48,7 @@ def longestPath(program: str) -> str:
     for _ in range(len(program)):
         step = longestNextStep(currentPosition, availableSteps)
         res.append(step)
+        currentPosition = step
         availableSteps[step] -= 1
     return ''.join(res)
 
