@@ -1,14 +1,3 @@
-from collections import defaultdict
-from typing import Iterable, TypeVar
-
-T = TypeVar('T')
-
-def histogram(numbers: Iterable[T]) -> dict[T, int]:
-    counts = defaultdict(int)
-    for number in numbers:
-        counts[number] += 1
-    return counts
-
 order = {
     'r': 0,
     'o': 1,
@@ -17,15 +6,6 @@ order = {
     'b': 4,
     'v': 5,
 }
-
-def longestNextStep(currentStep: str, availableSteps: dict[str, int]) -> str | None:
-    return max(
-        filter(
-            lambda step: availableSteps[step] > 0,
-            availableSteps,
-        ),
-        key=lambda step: stepLength(currentStep, step),
-    )
 
 def stepLength(start: str, end: str) -> int:
     delta = order[end] - order[start]
