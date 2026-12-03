@@ -1,7 +1,9 @@
 Grid = list[list[bool]]
-Diagonal = tuple[tuple[int, int], tuple[int, int]]
+Cell = tuple[int, int]
+Diagonal = tuple[Cell, Cell]
+Square = tuple[tuple[int, int], int]
 
-def allTreePositions(grid: list[list[bool]]) -> set[tuple[int, int]]:
+def allTreePositions(grid: Grid) -> set[Cell]:
     res = set()
     for row in range(len(grid)):
         for col in range(len(grid)):
@@ -9,7 +11,7 @@ def allTreePositions(grid: list[list[bool]]) -> set[tuple[int, int]]:
                 res.add((row, col))
     return res
 
-def allDiagonals(treePositions: set[tuple[int, int]], gridDimension: int) -> set:
+def allDiagonals(treePositions: set[Cell], gridDimension: int) -> set[Diagonal]:
     res = set()
     for row1, col1 in treePositions:
         for row2, col2 in treePositions:
@@ -18,15 +20,15 @@ def allDiagonals(treePositions: set[tuple[int, int]], gridDimension: int) -> set
     return res
 
 def hasSquare(
-    diagonal: tuple[tuple[int, int], tuple[int, int]],
-    treePositions: set[tuple[int, int]]
-):
+    diagonal: Diagonal,
+    treePositions: set[Cell]
+) -> bool:
     start, end = diagonal
     row1, col1 = start
     row2, col2 = end
     return (row1, col2) in treePositions and (row2, col1) in treePositions
 
-def allSquares(grid: list[list[bool]]) -> set[tuple[int, int], int]:
+def allSquares(grid: Grid) -> set[Square]:
     treePositions = allTreePositions(grid)
     diagonals = allDiagonals(treePositions, len(grid))
     res = set()
