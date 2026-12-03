@@ -42,15 +42,13 @@ def pathLength(program: str) -> int:
     return length
 
 def longestPath(program: str) -> str:
-    availableSteps = histogram(program)
-    res = []
-    currentPosition = 'r'
-    for _ in range(len(program)):
-        step = longestNextStep(currentPosition, availableSteps)
-        res.append(step)
-        currentPosition = step
-        availableSteps[step] -= 1
-    return ''.join(res)
+    return ''.join(
+        sorted(
+            program,
+            key=lambda step: stepLength('r', step),
+            reverse=True
+        )
+    )
 
 if __name__ == '__main__':
     with open('02.in', 'r') as f:
