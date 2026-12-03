@@ -14,19 +14,21 @@ def stepLength(start: str, end: str) -> int:
     return delta
 
 def pathLength(program: str) -> int:
-    length = 0
-    currentPosition = 'r'
-    for step in program:
-        length += stepLength(currentPosition, step)
-        currentPosition = step
-    return length
+    program = 'r' + program
+    return sum(
+        stepLength(start, end)
+        for start, end in (
+            (program[i], program[i+1])
+            for i in range(len(program)-1)
+        )
+    )
 
 def longestPath(program: str) -> str:
     return ''.join(
         sorted(
             program,
             key=lambda step: stepLength('r', step),
-            reverse=True
+            reverse=True,
         )
     )
 
